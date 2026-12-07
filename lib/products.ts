@@ -585,6 +585,7 @@ export const allProducts: Product[] = [
     name: "The Hugs in a Box Gift Set (Cream)",
     price: 2999,
     currency: "gbp",
+    soldOut: true,
     badge: "new",
     description:
       "A gentle, motivational pick-me-up dressed in soft cream — built for someone who needs reminding they've got this. Cosy textures and encouraging little touches throughout, finished with a satin ribbon.",
