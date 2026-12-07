@@ -991,6 +991,7 @@ export const allProducts: Product[] = [
     name: "The Little Prince 6-Piece Newborn Gift Box",
     price: 2799,
     currency: "gbp",
+    soldOut: true,
     rrpPence: 12000,
     rrpIsSeparatePrice: true,
     apparel: { gender: "male", ageGroup: "newborn", size: "0-3M", color: "Blue/White" },
