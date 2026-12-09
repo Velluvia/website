@@ -176,6 +176,7 @@ export const allProducts: Product[] = [
     name: "The Pretty & Pampered Gift Set",
     price: 1999,
     currency: "gbp",
+    soldOut: true,
     rrpPence: 2599,
     description:
       "A Little Pretty. A Little Pampering. A Lot of Love. A playful, feminine treat designed to make her smile, The Pretty & Pampered Gift Set brings together cosy comforts, sweet indulgences, and relaxing self-care essentials in one beautifully presented package, arranged in a soft pink aesthetic.",
