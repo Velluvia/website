@@ -1479,6 +1479,7 @@ export const allProducts: Product[] = [
     name: "The Little Heart 8-Piece Baby Gift Box (3-6M)",
     price: 2799,
     currency: "gbp",
+    soldOut: true,
     rrpPence: 12000,
     rrpIsSeparatePrice: true,
     apparel: { gender: "female", ageGroup: "infant", size: "3-6M", color: "Grey/Pink/White" },
