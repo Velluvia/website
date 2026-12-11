@@ -704,6 +704,7 @@ export const allProducts: Product[] = [
     name: "The Best Wishes Gift Set (Blue)",
     price: 2699,
     currency: "gbp",
+    soldOut: true,
     badge: "new",
     description:
       "A soft, sky-blue comfort box that says “you're awesome” when words aren't enough. Ten pampering pieces, from fuzzy socks to a diamond-cut soap, in a calming, coordinated blue.",
