@@ -290,6 +290,7 @@ export const allProducts: Product[] = [
     name: "The Unicorn Dream Gift Set",
     price: 2599,
     currency: "gbp",
+    soldOut: true,
     rrpPence: 3599,
     description:
       "Sparkle. Dream. Believe. A magical collection created for little dreamers, The Unicorn Dream Gift Set brings together adorable plush treasures and delightful everyday essentials in a dreamy world of pastel rainbows and unicorns — all presented in a rainbow unicorn-themed gift box.",
