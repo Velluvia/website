@@ -11,10 +11,33 @@ import type Stripe from "stripe";
 // verification will fail.
 export const runtime = "nodejs";
 
+// Delivery details for the business inbox, so dispatch never needs a trip to Stripe.
+// Newer Stripe API versions move shipping_details under collected_information,
+// so both places are checked.
+function dispatchDetails(session: Stripe.Checkout.Session, deliveryLabel: string | null) {
+  const s: any = session;
+  const ship = s.collected_information?.shipping_details || s.shipping_details || null;
+  const addr = ship?.address || session.customer_details?.address || null;
+  const addressLines = addr
+    ? [ship?.name, addr.line1, addr.line2, addr.city, addr.state, addr.postal_code, addr.country]
+        .filter((x: string | null | undefined) => x && String(x).trim())
+        .map((x: string) => `  ${x}`)
+        .join("\n")
+    : "  (no address on the order — check Stripe)";
+  const shippingPaid =
+    session.shipping_cost?.amount_total != null ? formatPrice(session.shipping_cost.amount_total) : null;
+  return {
+    phone: session.customer_details?.phone || "(not given)",
+    addressLines,
+    delivery: [deliveryLabel, shippingPaid].filter(Boolean).join(" — ") || "(see Stripe)",
+  };
+}
+
 async function sendConfirmationEmail(
   session: Stripe.Checkout.Session,
   productSlugs: string[],
-  itemLabels: string[] = []
+  itemLabels: string[] = [],
+  deliveryLabel: string | null = null
 ) {
   const email = session.customer_details?.email;
   const name = session.customer_details?.name || "there";
@@ -60,15 +83,27 @@ ${siteUrl}`,
     sendEmail({
       to: process.env.CONTACT_TO_EMAIL || "hello@velluvia.co.uk",
       subject: `New order — ${total} — ${name}`,
-      text: `A new order just came in.
+      text: (() => {
+        const d = dispatchDetails(session, deliveryLabel);
+        return `A new order just came in.
 
-Customer: ${name} (${email})
-Total: ${total}
+CUSTOMER
+  Name:   ${session.customer_details?.name || name}
+  Email:  ${email}
+  Mobile: ${d.phone}
 
-Items:
+DELIVER TO
+${d.addressLines}
+
+Delivery: ${d.delivery}
+
+ITEMS
 ${lines}
 
-Stripe session: ${session.id}`,
+Total paid: ${total}
+
+Stripe session: ${session.id}`;
+      })(),
     }),
   ]);
 
@@ -302,7 +337,19 @@ export async function POST(req: NextRequest) {
   // never reach here a second time.
   await deductGiftCardBalance(session);
 
-  const emailed = await sendConfirmationEmail(session, productSlugs, itemLabels);
+  // Which delivery option they chose (Standard / Express), for the dispatch email.
+  let deliveryLabel: string | null = null;
+  try {
+    const rate = session.shipping_cost?.shipping_rate;
+    if (rate) {
+      const r = typeof rate === "string" ? await stripe.shippingRates.retrieve(rate) : rate;
+      deliveryLabel = r.display_name || null;
+    }
+  } catch (err) {
+    console.error("Could not look up the delivery option for the order email:", err);
+  }
+
+  const emailed = await sendConfirmationEmail(session, productSlugs, itemLabels, deliveryLabel);
   if (!emailed) {
     console.error(
       `Order ${session.id} completed but no confirmation email could be sent — check RESEND_API_KEY and that your sending domain is verified in Resend.`

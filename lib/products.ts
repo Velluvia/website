@@ -1516,6 +1516,7 @@ export const allProducts: Product[] = [
     name: "The Little Blossom 8-Piece Baby Gift Box (0-3M)",
     price: 2799,
     currency: "gbp",
+    soldOut: true,
     rrpPence: 12000,
     rrpIsSeparatePrice: true,
     apparel: { gender: "female", ageGroup: "newborn", size: "0-3M", color: "Cream/Pink/White" },

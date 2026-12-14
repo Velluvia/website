@@ -168,6 +168,8 @@ export async function createCheckoutSession(
     // to card only, so this is safe to ship immediately either way.
     payment_method_types: ["card", "klarna"],
     shipping_address_collection: { allowed_countries: ["GB"] },
+    // Mobile number for the courier and the dispatch email (Stripe makes it required).
+    phone_number_collection: { enabled: true },
     shipping_options: [
       {
         shipping_rate_data: {
