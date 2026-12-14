@@ -117,9 +117,9 @@ export const productSeo: Record<string, Seo> = {
       "Lavender spa gift box with white bathrobe, slippers, face towel, bath bomb, candle and face mask. A full pamper day for her, UK delivery.",
   },
   "teacher-appreciation-gift-set": {
-    title: "Teacher Appreciation Gift Set: Tote Bag Gift Box",
+    title: "Teacher Gift Set – Mrs Wilson Tote Bag, £10",
     description:
-      "Teacher thank-you gift box: wildflower canvas tote, teal tumbler, “difference you've made” keyring, candle, sleep mask and socks. UK delivery.",
+      "Thank-you teacher gift set with a tote printed “Mrs Wilson” (no further personalisation), teal tumbler, keyring, candle, sleep mask and socks. UK delivery.",
   },
   "little-elephant-blue-baby-gift-set": {
     title: "Baby Boy Gift Box: Blue Elephant",
