@@ -9,7 +9,7 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   const links: { href: string; label: string; highlight?: boolean }[] = [
-    { href: "/black-friday", label: "Black Friday", highlight: true },
+    { href: "/gift-guides", label: "Christmas Gifts", highlight: true },
     { href: "/collections", label: "Collections" },
     { href: "/gift-guides", label: "Gift Guides" },
     { href: "/gift-card", label: "Gift Cards" },

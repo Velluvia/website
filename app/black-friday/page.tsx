@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   title: `Black Friday ${bf.year} Gift Box Deals UK`,
   description: DESCRIPTION,
   alternates: { canonical: "/black-friday" },
+  // Once the campaign is over, keep the page reachable for old links but out of Google.
+  ...(campaignHasEnded() ? { robots: { index: false, follow: true } } : {}),
   openGraph: {
     type: "article",
     siteName: "Velluvia",
@@ -136,12 +138,12 @@ export default function BlackFridayPage() {
 
       <header className="bf-hero">
         <div className="wrap bf-hero-inner">
-          <span className="eyebrow on-dark">Black Friday {bf.year}</span>
-          <h1>{TITLE}</h1>
+          <span className="eyebrow on-dark">Black Friday {bf.year}{ended ? " · Ended" : ""}</span>
+          <h1>{ended ? `Black Friday ${bf.year} has ended` : TITLE}</h1>
           {ended ? (
             <p className="bf-lede">
-              Black Friday {bf.year} has ended. Thank you to everyone who shopped with us. Our gift boxes are still
-              ready to send for Christmas, and you can join our list to hear about future offers first.
+              Thank you to everyone who shopped with us. Our gift boxes are still ready to send for Christmas, and
+              you can join our list to hear about future offers first.
             </p>
           ) : live ? (
             <p className="bf-lede">Our Black Friday offers are live. Here&rsquo;s everything included.</p>
@@ -162,6 +164,16 @@ export default function BlackFridayPage() {
             </div>
           )}
 
+          {ended ? (
+            <div className="bf-ended-links">
+              <Link href="/gift-guides" className="btn btn-gold">
+                Shop Christmas gifts
+              </Link>
+              <Link href="/collections" className="btn btn-outline on-dark">
+                Browse all collections
+              </Link>
+            </div>
+          ) : (
           <ul className="bf-dates" aria-label="Key dates">
             <li>
               <span>Early access</span>
@@ -176,6 +188,7 @@ export default function BlackFridayPage() {
               <strong>{formatCampaignDate(bf.cyberMonday)}</strong>
             </li>
           </ul>
+          )}
 
           {live && bf.offers.length > 0 && (
             <ul className="bf-offers">
@@ -189,7 +202,7 @@ export default function BlackFridayPage() {
           )}
 
           <div className="bf-signup">
-            <CampaignSignup campaign={bf.campaign} cta={ended ? "Keep me posted" : "Get early access"} />
+            <CampaignSignup campaign={bf.campaign} cta={ended ? "Keep me posted" : "Get early access"} ended={ended} />
           </div>
         </div>
       </header>

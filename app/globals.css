@@ -2695,3 +2695,11 @@ a.trust-badge-link .trust-label {
   margin: -6px 0 16px;
   font-style: italic;
 }
+
+/* Black Friday page after the campaign: links to Christmas gifting instead of key dates */
+.bf-ended-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0 6px;
+}

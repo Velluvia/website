@@ -2,10 +2,21 @@
 
 import { FormEvent, useState } from "react";
 
-const CONSENT_TEXT =
+const BF_CONSENT_TEXT =
   "Yes, email me Velluvia's Black Friday early access and gift offers. I can unsubscribe at any time.";
+const GENERAL_CONSENT_TEXT = "Yes, email me Velluvia's gift offers and news. I can unsubscribe at any time.";
 
-export default function CampaignSignup({ campaign, cta = "Get early access" }: { campaign: string; cta?: string }) {
+export default function CampaignSignup({
+  campaign,
+  cta = "Get early access",
+  ended = false,
+}: {
+  campaign: string;
+  cta?: string;
+  ended?: boolean;
+}) {
+  // After the campaign the box is a general offers list, so the consent wording says so.
+  const CONSENT_TEXT = ended ? GENERAL_CONSENT_TEXT : BF_CONSENT_TEXT;
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [error, setError] = useState("");
