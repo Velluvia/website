@@ -46,7 +46,7 @@ const bestValue = (pool: (all: Product[]) => Product[], n: number) => (all: Prod
     .sort((a, b) => (getSavingsPercent(b) ?? 0) - (getSavingsPercent(a) ?? 0))
     .slice(0, n);
 
-const KIDS = ["unicorn-dream-gift-set", "frozen-dreams-gift-set", "dino-adventure-gift-set"];
+const KIDS = ["mermaid-magic-gift-set", "unicorn-dream-gift-set", "frozen-dreams-gift-set", "dino-adventure-gift-set"];
 const FOR_HER = [
   "pink-blossom-gift-set",
   "blush-bloom-gift-set",
@@ -315,11 +315,11 @@ export const guides: Guide[] = [
     title: "Christmas Gift Ideas for Kids: Gift Boxes They'll Love",
     seoTitle: "Christmas Gifts for Kids UK | Gift Box Ideas",
     seoDescription:
-      "Christmas gift ideas for kids and babies: unicorn, winter princess and dinosaur gift boxes, plus baby's first Christmas outfits. Gift-boxed, UK delivery.",
+      "Christmas gift ideas for kids and babies: mermaid, unicorn, winter princess and dinosaur gift boxes, plus baby's first Christmas outfits. Gift-boxed, UK delivery.",
     summary:
       "Magical Christmas gift boxes for girls, boys and babies, ready to put under the tree.",
-    heroImage: "/images/unicorn-dream/unicorn-dream-hero.jpg",
-    updated: "2026-10-11",
+    heroImage: "/images/mermaid-magic/mermaid-magic-cover.jpg",
+    updated: "2026-12-15",
     intro: [
       "There's nothing quite like a child's face when they lift the lid on a gift that feels made just for them. A themed gift box turns one present into a whole collection of little surprises, and it arrives beautifully presented, so there's nothing left to wrap.",
       "Here are our favourite Christmas gift boxes for children, plus beautiful outfits for a baby's very first Christmas.",
@@ -334,16 +334,16 @@ export const guides: Guide[] = [
       {
         heading: "Christmas gifts for girls",
         paragraphs: [
-          "For little dreamers who love rainbows, sparkle and snowy castles: plush cushions, soft blankets, tiaras and headbands, all in one magical box.",
+          "For little dreamers who love mermaids, rainbows, sparkle and snowy castles: light-up cushions, sequin bags, jewellery, soft blankets, tiaras and headbands, all in one magical box.",
         ],
-        products: pick(KIDS.slice(0, 2)),
+        products: pick(KIDS.slice(0, 3)),
       },
       {
         heading: "Christmas gifts for dinosaur fans",
         paragraphs: [
           "For curious little explorers of any kind: a dinosaur backpack, a cosy printed blanket, toys and stationery for roaring adventures.",
         ],
-        products: pick(KIDS.slice(2)),
+        products: pick(KIDS.slice(3)),
       },
       {
         heading: "Baby's first Christmas",
