@@ -48,8 +48,8 @@ const SECTIONS: { heading: string; text: string; items: Product[]; href: string;
   },
   {
     heading: "Christmas gift boxes for kids",
-    text: "Unicorns, snowy castles and dinosaurs: gift boxes that make unwrapping last all morning.",
-    items: bySlugs(["unicorn-dream-gift-set", "frozen-dreams-gift-set", "dino-adventure-gift-set"]),
+    text: "Mermaids, unicorns, snowy castles and dinosaurs: gift boxes that make unwrapping last all morning.",
+    items: bySlugs(["mermaid-magic-gift-set", "unicorn-dream-gift-set", "frozen-dreams-gift-set", "dino-adventure-gift-set"]),
     href: "/gift-guides/christmas-gifts-for-kids",
     label: "Christmas gifts for kids",
   },
