@@ -1588,6 +1588,7 @@ export const allProducts: Product[] = [
     name: "The Little Candy Stripe 6-Piece Baby Gift Box (6-9M)",
     price: 2799,
     currency: "gbp",
+    soldOut: true,
     rrpPence: 12000,
     rrpIsSeparatePrice: true,
     apparel: { gender: "female", ageGroup: "infant", size: "6-9M", color: "Red/Pink/White" },
